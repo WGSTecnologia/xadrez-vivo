@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html><html lang="pt-BR" class="loading"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Xadrez com peças vivas: jogue contra o computador ou mande o link e jogue com outra pessoa.">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Xadrez Vivo">
 <meta property="og:description" content="Abra o link e jogue comigo. Sem cadastro."><meta property="og:url" content="https://wgstecnologia.github.io/xadrez-vivo/">
@@ -6,26 +6,48 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 54'%3E%3Cpath d='M3 8L25 2 47 8 44 34 25 51 6 34Z' fill='%23153640' stroke='%23f2ce82' stroke-width='3'/%3E%3Cpath d='M10 15L19 21 25 11 31 21 40 15 36 31H14ZM15 33H35L25 41Z' fill='%23ffdb83'/%3E%3C/svg%3E">
 <title>Xadrez Vivo 0.2 • Vale da Lua</title>
 <div id="duel" hidden><svg id="stage" viewBox="0 0 960 440"></svg><button>Pular cena　·　Esc</button></div>
-<link rel="stylesheet" href="jogo.css?v=60e720c0"><canvas id="sky"></canvas>
-<header><h1><svg viewBox="0 0 50 54"><path d="M3 8L25 2 47 8 44 34 25 51 6 34Z" fill="#153640" stroke="#f2ce82" stroke-width="3"/><path d="M10 15L19 21 25 11 31 21 40 15 36 31H14ZM15 33H35L25 41Z" fill="#ffdb83"/></svg>Xadrez Vivo</h1>
-<nav><button id="audio" aria-label="Alternar efeitos sonoros">Efeitos ligados</button><button id="flip" title="Girar tabuleiro">↻ Girar</button><button id="new" class="primary">Nova partida</button></nav></header>
+<link rel="stylesheet" href="jogo.css?v=ab0382bc"><canvas id="sky"></canvas>
+<section id="home" aria-label="Início" hidden>
+<div class="stage">
+<div class="piso"></div><div class="raios"></div><div class="nevoa"></div><canvas id="sparks"></canvas>
+<p class="phoneTitle" aria-hidden="true">Xadrez Vivo</p>
+<div class="lado a"></div><div class="lado b"></div><div class="palco"></div>
+<div class="homeMenu">
+<div class="marca" aria-hidden="true"><svg viewBox="0 0 48 52"><path d="M24 2 45 9v18c0 12-9 19-21 23C12 46 3 39 3 27V9z" fill="#10303a" stroke="var(--ouro)" stroke-width="3"/><path d="m12 18 6 6 6-10 6 10 6-6-3 16H15z" fill="var(--ouro)"/></svg></div>
+<h1>Xadrez Vivo</h1>
+<div class="modes" role="group" aria-label="Modo de jogo"><button id="homeClassic">Clássico</button><button id="homeBattle">Batalha</button></div>
+<div class="again"><button id="resume" class="second" hidden>Continuar partida</button><button id="netBack" class="second" hidden>Voltar à partida online</button></div>
+<button id="playCpu">Contra o computador</button>
+<div class="duplo"><button id="online" class="second">Jogar online</button><button id="playLocal" class="second">Dois jogadores aqui</button></div>
+<div class="styles"></div>
+</div>
+</div>
+</section>
 <main><div id="frame"><div id="board"></div><div id="effects"></div></div>
 <aside>
-<div class="tabs"><button id="classic">Clássico</button><button id="battle">Batalha</button></div>
-<select id="opponent" aria-label="Adversário"><option value="cpu">Contra o computador</option><option value="local">Dois jogadores locais</option></select>
-<button id="online" class="primary">Jogar online</button><button id="netBack" class="btn" hidden>Voltar à partida online</button>
 <div id="net" aria-live="polite" hidden><small id="netMode"></small><p id="netText"></p><button id="netInvite" class="btn">Ver convite</button><button id="netNew" class="btn primary">Criar outra partida</button></div>
 <div><small id="status"></small><h2 id="turn"></h2><div id="siege"></div><div id="tip" aria-live="polite"></div>
 <div id="legend" hidden><span>Movimento</span><span class="injure">Dano</span><span class="take">Captura</span>☠ Risco</div>
 <button id="summary" hidden>Resultado da partida</button></div>
 <div id="losses" aria-live="polite" hidden></div>
 <div id="inspect"><button id="portrait" title="Ampliar peça"></button><div><small id="role"></small><h3 id="name"></h3><p id="power"></p><p id="stats"></p></div></div>
-<div id="themePick" class="tabs" role="group" aria-label="Visual"><span>Visual</span><button id="themeReino">Reino</button><button id="themeGuerreiros">Guerreiros</button><button id="themeNeon">Neon</button></div>
-<button id="demo">▷　Ver investida do cavalo</button>
-<div class="line"><span class="songs"><button id="music" aria-pressed="true">♫ Música</button><button id="nextSong" aria-label="Próxima música" title="Próxima música"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5 11 8l-9 5.5zM12 2.5h2v11h-2z"/></svg></button></span><button id="voice" aria-label="Voz do narrador">Voz</button><button id="cinema">Ativar cenas</button></div>
-<div class="line"><small>Lances</small><button id="undo">↶ Desfazer</button></div>
-<div id="history"></div>
-<div class="line"><button id="help">Como jogar?</button><button id="claim" hidden>Pedir empate</button><button id="netLeave" hidden>Sair da partida</button></div>
+<div id="history" aria-label="Lances"></div>
+<button id="claim" hidden>Pedir empate</button>
+<div class="bar"><button id="undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5M4 12h11a5 5 0 0 1 0 10h-2"/></svg><span>Desfazer</span></button><button id="flip" title="Girar tabuleiro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"/></svg><span>Girar</span></button><button id="music" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3zm11-2a3 3 0 1 1-3-3 3 3 0 0 1 3 3z"/><path class="off" d="M3 3l18 18"/></svg><span>Música</span></button><button id="openMenu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button></div>
 </aside></main>
+<dialog id="menu" aria-labelledby="menuTitle"><div class="sheet">
+<h2 id="menuTitle">Menu</h2>
+<div class="styles"></div>
+<div class="toggles">
+<button id="audio" class="btn" aria-label="Alternar efeitos sonoros" aria-pressed="true">Efeitos ligados</button>
+<button id="voice" class="btn" aria-label="Voz do narrador">Voz</button>
+<button id="cinema" class="btn">Ativar cenas</button>
+<button id="nextSong" class="btn" title="Próxima música"><span>Próxima música</span><small id="songName"></small></button>
+<button id="demo" class="btn">Ver investida do cavalo</button>
+<button id="help" class="btn">Como jogar</button>
+</div>
+<button id="closeMenu" class="btn primary">Voltar ao jogo</button>
+<div class="leave"><button id="new" class="btn">Nova partida</button><button id="goHome" class="btn">Voltar ao início</button><button id="netLeave" class="btn" hidden>Sair da partida</button></div>
+</div></dialog>
 <dialog id="modal"><h2 id="heading"></h2><p id="desc"></p><footer id="choices"></footer></dialog>
-<script src="jogo.js?v=a3462db2"></script></html>
+<script src="jogo.js?v=30e9a382"></script></html>
